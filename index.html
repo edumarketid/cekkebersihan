@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Scan Kebersihan Anak</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🛡️ CekBersih Anak</h1>
+      <p>Simulator Edukasi &amp; Deteksi Kebersihan Tubuh</p>
+    </header>
+
+    <!-- Area Kamera / Scanner -->
+    <main class="scanner-wrapper">
+      <video id="camera" autoplay playsinline muted></video>
+      <div class="camera-placeholder" id="placeholder">
+        <span>📷</span>
+        <p>Mengaktifkan kamera...</p>
+      </div>
+
+      <!-- Efek Garis Laser & Canvas Gambar Deteksi -->
+      <div class="scan-overlay" id="scanOverlay">
+        <div class="scan-frame">
+          <canvas id="overlayCanvas"></canvas>
+          <div class="scan-line" id="scanLine"></div>
+        </div>
+        <p class="scan-status" id="scanStatus">Arahkan kamera ke tubuh anak</p>
+      </div>
+    </main>
+
+    <!-- Pilihan Mode Scan -->
+    <section class="mode-selector">
+      <button class="mode-btn active" data-mode="semua">
+        <span class="icon">🔍</span>
+        <span>Semua</span>
+      </button>
+      <button class="mode-btn" data-mode="kutu">
+        <span class="icon">💇</span>
+        <span>Kutu</span>
+      </button>
+      <button class="mode-btn" data-mode="kuman">
+        <span class="icon">🖐️</span>
+        <span>Kuman</span>
+      </button>
+      <button class="mode-btn" data-mode="cacing">
+        <span class="icon">🤢</span>
+        <span>Cacing</span>
+      </button>
+    </section>
+
+    <!-- Tombol Aksi -->
+    <div class="action-area">
+      <button id="btnScan" class="btn-primary">Mulai Scan</button>
+      <button id="btnInstall" class="btn-install" hidden>Install Aplikasi</button>
+    </div>
+
+    <!-- Modal Hasil Scan -->
+    <div class="modal" id="resultModal">
+      <div class="modal-content">
+        <div class="result-badge" id="resultBadge">BERSIH</div>
+        <h2 id="resultTitle">Hasil Pemeriksaan</h2>
+
+        <!-- Rincian Jumlah & Gambar Masing-Masing -->
+        <div class="detection-grid" id="detectionGrid"></div>
+
+        <p id="resultDesc" class="result-desc"></p>
+        <div class="tips-box">
+          <strong>Tips Kebersihan:</strong>
+          <p id="resultTips"></p>
+        </div>
+        <button id="btnCloseModal" class="btn-primary">Scan Lagi</button>
+      </div>
+    </div>
+
+    <footer class="disclaimer">
+      *Aplikasi ini adalah simulasi edukasi untuk anak, bukan alat diagnosis medis.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
